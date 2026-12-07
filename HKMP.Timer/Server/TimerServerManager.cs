@@ -219,15 +219,6 @@ namespace HKMP.Timer
                 return;
             }
 
-            if (packet.Action == TimerActionType.Status)
-            {
-                _serverApi.ServerManager.SendMessage(
-                    playerId,
-                    GetStatusMessage()
-                );
-
-                return;
-            }
 
             if (!player.IsAuthorized)
             {
@@ -531,53 +522,6 @@ namespace HKMP.Timer
             );
         }
 
-        public string GetStatusMessage()
-        {
-            NormalizeExpired();
-
-            if (_stopwatchMode)
-            {
-                long elapsed =
-                    GetElapsedMilliseconds();
-
-                return
-                    "Stopwatch: " +
-                    FormatMilliseconds(
-                        elapsed
-                    ) +
-                    (
-                        _running
-                            ? " (running)"
-                            : " (stopped)"
-                    );
-            }
-
-            long remaining =
-                GetRemainingMilliseconds();
-
-            if (_expired)
-            {
-                return
-                    "Timer: TIME IS UP";
-            }
-
-            if (_running)
-            {
-                return
-                    "Timer: " +
-                    FormatMilliseconds(
-                        remaining
-                    ) +
-                    " (running)";
-            }
-
-            return
-                "Timer: " +
-                FormatMilliseconds(
-                    remaining
-                ) +
-                " (stopped)";
-        }
 
         public static void SetRoundExpirationHandler(
             Action<uint> handler)

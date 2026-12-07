@@ -128,10 +128,9 @@ namespace HkmpTimer
 
     public enum TimerActionType
     {
-        Start,
-        Stop,
-        Status,
-        Toggle
+        Start = 0,
+        Stop = 1,
+        Toggle = 3
     }
 
     public sealed class TimerActionRequestPacket : IPacketData

@@ -30,9 +30,6 @@ namespace HKMP.Timer
         public static PlayerAction ToggleTimer =>
             Keybinds?.ToggleTimer;
 
-        public static PlayerAction ShowStatus =>
-            Keybinds?.ShowStatus;
-
         public static void Initialize()
         {
             if (TimerMod.GlobalSettings == null)

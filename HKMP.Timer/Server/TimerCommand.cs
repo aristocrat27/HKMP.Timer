@@ -74,12 +74,6 @@ namespace HKMP.Timer
                     );
                     break;
 
-                case "status":
-                    commandSender.SendMessage(
-                        _manager.GetStatusMessage()
-                    );
-                    break;
-
                 default:
                     SendUsage(commandSender);
                     break;
@@ -131,7 +125,7 @@ namespace HKMP.Timer
             ICommandSender commandSender)
         {
             commandSender.SendMessage(
-                "Usage: /timer <start|stop|time <seconds>|status>"
+                "Usage: /timer <start|stop|time <seconds>>"
             );
         }
     }

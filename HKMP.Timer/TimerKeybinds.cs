@@ -8,8 +8,6 @@ namespace HKMP.Timer
 
         public PlayerAction ToggleTimer;
 
-        public PlayerAction ShowStatus;
-
         private PlayerAction _legacyStartTimer;
 
         private PlayerAction _legacyStopTimer;
@@ -43,10 +41,6 @@ namespace HKMP.Timer
 
             MigrateLegacyBindings();
 
-            if (ShowStatus == null)
-            {
-                ShowStatus = CreateAction("ShowStatus", Key.F7);
-            }
         }
 
         private PlayerAction CreateAction(

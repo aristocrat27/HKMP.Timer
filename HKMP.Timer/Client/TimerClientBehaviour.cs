@@ -50,6 +50,8 @@ namespace HKMP.Timer
 
         private int _lastColorIndex = -1;
 
+        private bool _colorStylesInitialized;
+
         private Font _hollowKnightFont;
 
         private Rect _windowRect;
@@ -237,11 +239,6 @@ namespace HKMP.Timer
                 _addon.RequestTimerAction(TimerActionType.Toggle);
             }
 
-            if (TimerInputActions.ShowStatus != null &&
-                TimerInputActions.ShowStatus.WasPressed)
-            {
-                _addon.RequestTimerAction(TimerActionType.Status);
-            }
         }
 
         private void EnterEditMode()
@@ -1379,7 +1376,7 @@ namespace HKMP.Timer
                     7
                 );
 
-            if (_lastColorIndex == index)
+            if (_lastColorIndex == index && _colorStylesInitialized)
             {
                 return;
             }
@@ -1407,6 +1404,11 @@ namespace HKMP.Timer
                 _editStyle.normal.textColor =
                     _currentTimerColor;
             }
+
+            _colorStylesInitialized =
+                _timerStyle != null &&
+                _stateStyle != null &&
+                _editStyle != null;
         }
 
         public static Color GetTimerColor(
